@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/hakilico/thabithaspa.co.za
+    - /bin/mkdir -p $DEPLOYPATH/assets
+    - /bin/cp -R assets/* $DEPLOYPATH/assets/
+    - /bin/cp favicon.svg hero.png index.html opengraph.jpg package-*.png robots.txt room-*.png treatment-*.png $DEPLOYPATH/
