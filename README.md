@@ -17,4 +17,15 @@ python3 -m http.server 4173
 
 ## Deployment
 
-Hosted via **GitHub Pages** from the `main` branch (`/`) on `nmafohla/thabithaspa`.
+- **GitHub Pages**: Served from `main` (`/`) at `https://nmafohla.github.io/thabithaspa/`.
+- **cPanel Auto-Deploy**: [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml) rewrites `/thabithaspa/` paths back to `/` and syncs to cPanel via `rsync` over SSH on every push to `main` (preserving `.htaccess`, `.well-known/`, and `cgi-bin/`).
+
+### Required GitHub Repository Secrets for cPanel
+
+Add these in **GitHub → Settings → Secrets and variables → Actions**:
+
+- `CPANEL_HOST`: cPanel server hostname or IP
+- `CPANEL_USER`: cPanel SSH username
+- `CPANEL_SSH_KEY`: Private SSH key authorized in cPanel **SSH Access**
+- `CPANEL_PORT` *(optional)*: SSH port (defaults to `22`)
+- `CPANEL_PATH` *(optional)*: Target web root (defaults to `public_html/`)
